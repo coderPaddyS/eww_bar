@@ -1,0 +1,4 @@
+#!/usr/bin/nu
+def main [location: string] {
+    curl -s $"https://www-test.fsmi.org/spaceapi/($location).json" -m 5 | from json | get state.open | print
+} 

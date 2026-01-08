@@ -1,0 +1,13 @@
+#!/usr/bin/nu
+let config = $"($env.HOME)/.config/eww/"
+
+def main [open?: bool = true] {
+	let active: list<string> = (eww -c $config active-windows)
+
+	if ($active | is-not-empty) {
+		eww close ($active | each {|l|( $l | parse "{id}:{_}").id} | str join $"\n")
+	}
+	if ($open) {
+		SWAYSOCK=$"(ls -al /run/user/1000/sway-ipc.* | last | get name)" (swaymsg -r -t get_outputs | from json) | filter {get active} | each {select id name} | each {|m| eww -c $config open bar --id $m.id --arg $"screen=($m.name)" --arg $"monitorID=($m.id)"}
+	}
+}

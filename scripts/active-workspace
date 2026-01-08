@@ -1,0 +1,8 @@
+#!/usr/bin/nu
+SWAYSOCK=$"(ls -al /run/user/1000/sway-ipc.* | first | get name)" swaymsg -m -t subscribe -r ([workspace,window] | to json) | each {|line|
+    if ($line | is-empty) {
+        null
+    } else {
+        print (SWAYSOCK=$"(ls -al /run/user/1000/sway-ipc.* | first | get name)" swaymsg -r -t get_workspaces | from json | filter {get focused} | first | get name | to json -r)
+    }
+} 

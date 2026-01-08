@@ -1,0 +1,13 @@
+#!/usr/bin/nu
+
+def main [menu: string, screen: string, monitorID: int] {
+    let toClose = eww active-windows | lines | filter {|t| not ($t | str contains bar)} | str join $"\n" | parse '{_id}:{_}' | get _id
+    let close = $toClose | any {|t| $t == $"($menu)-($monitorID)"}
+    if ($toClose | is-not-empty) {
+        eww close ($toClose | str join $"\n")
+    }
+    if ($close == false) {
+        print $screen $monitorID
+        eww open --id $"($menu)-($monitorID)" $menu --arg $"screen=($screen)" --arg $"monitorID=($monitorID)"
+    }
+}

@@ -1,0 +1,9 @@
+#!/usr/bin/nu
+
+def main [n: int, dir?: string] {
+    if ($dir | is-not-empty) {
+        SWAYSOCK=$"(ls -al /run/user/1000/sway-ipc.* | first | get name)" swaymsg workspace number ($n + (if ($dir == "up") { 1 } else { -1 }))
+    } else {
+        SWAYSOCK=$"(ls -al /run/user/1000/sway-ipc.* | first | get name)" swaymsg workspace number $n
+    }
+}

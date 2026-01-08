@@ -1,0 +1,35 @@
+#!/usr/bin/nu
+
+# spaces (){
+# 	WORKSPACE_WINDOWS=$(hyprctl workspaces -j | jq 'map({key: .id | tostring, value: .windows}) | from_entries')
+# 	seq 1 10 | jq --argjson windows "${WORKSPACE_WINDOWS}" --slurp -Mc 'map(tostring) | map({id: ., windows: ($windows[.]//0)})'
+# }
+
+# spaces
+# socat -u UNIX-CONNECT:/tmp/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock - | while read -r line; do
+# 	spaces
+# done
+
+            #     let event = $line | parse "{name}>>{target}" | first
+            #     if ($event.name == urgent) {
+            #         $data.urgents ++= (hyprctl clients -j | from json | filter {|window| ($window.address | into int) == ($"0x($event.target)" | into int) } | get workspace.id)
+            #     } else if ($event.name == workspace) {
+            #         $data.urgents = ($data.urgents | filter {|workspace| ($workspace | into int) != ($event.target | into int)})
+            #     }
+def main [] {
+    print (SWAYSOCK=$"(ls -al /run/user/1000/sway-ipc.* | last | get name)" swaymsg -r -t get_workspaces | from json | select id name output focused urgent  | sort-by name | group-by output | to json -r)
+    SWAYSOCK=$"(ls -al /run/user/1000/sway-ipc.* | last | get name)" swaymsg -m -t subscribe -r ([workspace,window] | to json) | each {||
+        # mut data = $acc
+        # let event = $line | from json
+        # let urgent = ($event.current?.urgent | default false) or ($event.container?.urgent | default false)
+        # if ($event.current?.type == "workspace") {
+        #     if ($urgent) {
+        #         $data.urgents ++= ($event.current.id)
+        #     } else {
+        #         $data.urgents = ($data.urgents | filter {|workspace| ($workspace | into int) != ($event.current.id | into int)})
+        #     }
+        # }
+        # let urgents = $data.urgents
+        print (SWAYSOCK=$"(ls -al /run/user/1000/sway-ipc.* | last | get name)" swaymsg -r -t get_workspaces | from json | select id name output focused urgent  | sort-by name | group-by output | to json -r)
+    }
+}

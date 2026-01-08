@@ -1,0 +1,19 @@
+#!/usr/bin/nu
+def main [] {
+    loop { 
+        mpstat -P ALL -o JSON 1 1 
+            | from json 
+            | get sysstat 
+            | get hosts 
+            | get statistics | first 
+            | get "cpu-load" | first 
+            | each {|cpu| 
+                    { cpu: $cpu.cpu, data: { usage: (100 - $cpu.idle) } } 
+            } 
+            | reduce --fold {} {
+                |it, acc| { ($it.cpu): $it.data, ...$acc}
+            } 
+            | to json
+            | print -r
+    } 
+}

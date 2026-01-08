@@ -1,0 +1,11 @@
+#!/usr/bin/nu
+
+nmcli device wifi list 
+    | lines 
+    | each {|$l| $l | awk '{sub(/^\S+\s*/,"")}1' } 
+    | str join $"\n" 
+    | from ssv 
+    | sort-by -r SIGNAL 
+    | select SSID SIGNAL SECURITY 
+    | to json 
+    | print

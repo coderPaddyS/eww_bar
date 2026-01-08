@@ -1,0 +1,7 @@
+2026-01-08 08:02:29,160 __main__ INFO:199 Creating player manager
+2026-01-08 08:02:29,161 __main__ INFO:201 Filtering for player: spotify
+2026-01-08 08:02:29,164 __main__ INFO:52 Starting main loop
+2026-01-08 08:05:19,781 __main__ INFO:154 Player has appeared: spotify
+2026-01-08 08:05:19,781 __main__ INFO:56 Initialize new player: spotify
+2026-01-08 08:05:41,504 __main__ INFO:166 Player spotify has vanished
+2026-01-08 08:06:58,014 __main__ INFO:18 Received signal to stop, exiting
